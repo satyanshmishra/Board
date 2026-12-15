@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Smart Board</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes">
+<style id="mathfont">/*FONT*/</style>
+<style>
+:root{--bg:#0f131a;--pan:#1c222d;--pan2:#28303e;--line:#36404f;--tx:#eef2f8;--mut:#9eabbf;--ac:#ffb72b;--b:56px;color-scheme:dark}
+@media(max-width:1500px){:root{--b:46px}}@media(max-width:1180px){:root{--b:38px}}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none}
+body{font:500 15px/1.35 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tx);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.ui,.ui *{box-sizing:border-box}.ui button{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;cursor:pointer;touch-action:manipulation}.ui button:focus-visible,.ui label:focus-within{outline:3px solid var(--ac);outline-offset:-3px}
+#stage{contain:strict;position:fixed;inset:0;touch-action:none;overflow:hidden}
+#page{position:absolute;left:0;top:0;transform-origin:0 0}
+.layer{position:absolute;left:0;top:0;overflow:hidden;font:16px/normal sans-serif;color:#000;text-align:left;visibility:hidden;pointer-events:none;box-shadow:0 0 0 1px #0006}
+#off{position:fixed;left:-20000px;top:0;width:1280px;visibility:visible;pointer-events:none}#off .layer{visibility:visible;position:relative}
+#page .layer:not(.on) *{visibility:hidden!important}.layer.on{visibility:visible}
+#stage[data-tool=play] .layer.on{pointer-events:auto}
+#base{transform-origin:0 0}#base,#live,#tip{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage[data-tool=hand]{cursor:grab}#stage[data-tool=erase]{cursor:none}
+#ring{position:absolute;left:0;top:0;border-radius:50%;border:2px solid #111;box-shadow:0 0 0 2px #fff;background:#ffffff40;pointer-events:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--b) + 12px + env(safe-area-inset-bottom));padding:6px 8px env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--pan);border-top:1px solid var(--line)}
+.grp{display:flex;align-items:center;gap:2px}.grp button{min-width:var(--b);height:var(--b);border-radius:10px;display:grid;place-items:center;position:relative}
+.grp button:hover{background:var(--pan2)}.grp button:active{background:var(--line)}.grp button:disabled{opacity:.32;pointer-events:none}.grp button.on{background:var(--ac);color:#1a1200}
+.ui button>svg{width:calc(var(--b)*.54);height:calc(var(--b)*.54);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+[data-tool=pen]::after,[data-tool=hl]::after,[data-tool=shape]::after{content:"";position:absolute;left:24%;right:24%;bottom:4px;height:4px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 1px #0007}
+.grp .next.more{box-shadow:inset 0 -3px var(--ac)}
+#count,#zoomv{font-variant-numeric:tabular-nums;min-width:calc(var(--b)*1.25)!important;font-weight:600;text-align:center}
+.sep{width:1px;height:calc(var(--b)*.6);background:var(--line);margin:0 5px}
+#pop{position:fixed;z-index:5;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 12px 40px #000a;max-width:calc(100vw - 16px);display:flex;flex-direction:column;gap:10px}
+#pop p{margin:0;color:var(--mut)}.row{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:42px;height:42px;border-radius:50%;background:var(--c)!important;border:2px solid var(--line)!important}.sw.on{box-shadow:0 0 0 3px var(--pan),0 0 0 6px var(--ac)}.sw.any{background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)!important;overflow:hidden;cursor:pointer}.sw.any input{opacity:0;width:100%;height:100%}
+.sz{width:48px;height:48px;border-radius:10px;display:grid;place-items:center}.sz i{border-radius:50%;background:var(--tx);display:block}.sz.on,.seg .on{background:var(--pan2)!important;box-shadow:inset 0 0 0 2px var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(6,56px);gap:6px}.sh{width:56px;height:52px;border-radius:10px;display:grid;place-items:center}.sh svg{width:34px!important;height:34px!important}.sh:hover{background:var(--pan2)!important}.sh.on{background:var(--ac)!important;color:#1a1200!important}
+.seg button{flex:1;height:46px;border-radius:10px;background:var(--pan2);padding:0 14px}
+.ui .wide{display:block;width:100%;min-width:270px;text-align:left;padding:12px 14px;border-radius:10px;background:var(--pan2);min-height:48px}.wide small{display:block;color:var(--mut);pointer-events:none}.wide b{pointer-events:none}.ui .danger{color:#ff8a80}.chk{display:flex!important;gap:10px;align-items:center;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--ac)}
+.bgs button{padding:6px;border-radius:10px;width:84px}.bgs i{display:block;height:50px;border-radius:6px;margin-bottom:6px;border:1px solid var(--line)}.white{background:#fff}.black{background:#0b0d12}.green{background:#12463a}.graph{background:repeating-linear-gradient(0deg,#9cc3ea 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,#9cc3ea 0 1px,transparent 1px 10px),#fff}
+#panel{position:fixed;top:0;right:0;bottom:calc(var(--b) + 13px);width:276px;background:var(--pan);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .2s,visibility .2s;visibility:hidden;overflow-y:auto;z-index:4;overscroll-behavior:contain}
+.panel #panel{transform:none;visibility:visible}#panel header{position:sticky;top:0;z-index:2;background:var(--pan);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:600}#panel header span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pclose{width:44px;height:44px;flex:none}
+#panel ul{list-style:none;margin:0;padding:4px 12px 20px}#panel li{display:flex;gap:8px;margin-bottom:12px;position:relative;flex-direction:row-reverse;justify-content:flex-end}.no{width:28px;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.th{width:208px;position:relative;overflow:hidden;border-radius:4px;background:#fff!important;outline:1px solid var(--line);flex:none}.th .im{position:absolute;inset:0;pointer-events:none;font:16px/normal sans-serif;color:#000;text-align:left;box-sizing:content-box}.th .im *{box-sizing:unset}.th canvas{position:absolute;inset:0;width:100%;height:100%}#panel li.on .th{outline:4px solid var(--ac)}#panel li.on .no{color:var(--ac);font-weight:700}
+#panel .rm{position:absolute;left:192px;top:4px;width:40px;height:40px;border-radius:50%;background:#000b;z-index:1}
+#selbar{position:fixed;transform:translateX(-50%);display:flex;gap:4px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:4px;z-index:3}#selbar button{padding:0 16px;height:44px;border-radius:9px;background:var(--pan2)}
+#showbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:110px;height:30px;border-radius:12px 12px 0 0;background:#1c222dcc!important;display:none;place-items:center}.nobar #bar{display:none}.nobar:not(.home) #showbar{display:grid}.nobar #panel{bottom:0}
+#toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-90px);background:var(--tx);color:#10141b;padding:12px 18px;border-radius:12px;transition:transform .2s;z-index:20;max-width:min(680px,90vw);text-align:center;pointer-events:none}#toast.on{transform:translate(-50%,0)}
+#busy{position:fixed;inset:0;background:#0a0d12d9;z-index:15;display:grid;place-content:center;justify-items:center;font-size:20px}#busy i{width:46px;height:46px;border:5px solid var(--line);border-top-color:var(--ac);border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{rotate:360deg}}
+#home{position:fixed;inset:0;background:var(--bg);display:none;overflow:auto;z-index:10}.home #home{display:block}.home #bar,.home #panel{display:none}
+#home main{max-width:860px;margin:0 auto;padding:9vh 24px 40px}#home h1{font-size:38px;margin:0 0 6px;font-weight:700}#home main>p{color:var(--mut);font-size:17px;margin:0 0 28px;max-width:60ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.ui .cta button{height:72px;padding:0 30px;border-radius:14px;font-size:20px;font-weight:600;background:var(--pan2)}.ui .cta #openb{background:var(--ac);color:#1a1200}
+#rwrap h2{font-size:17px;margin:44px 0 10px}#recent{list-style:none;margin:0;padding:0}#recent li{display:flex;border-top:1px solid var(--line)}#recent .go{flex:1;text-align:left;padding:14px 4px;min-width:0}#recent b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#recent small{color:var(--mut);font-size:14px}#recent .rm{width:52px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){#panel,#toast{transition:none}}
+</style></head><body class="home">
+<div id="off" aria-hidden="true"></div>
+<div id="stage"><div id="page"></div><canvas id="base"></canvas><canvas id="live"></canvas><canvas id="tip"></canvas><div id="ring" hidden></div></div>
+<div class="ui">
+<div id="selbar" hidden><button id="sdup">Copy</button><button id="sdel">Delete</button></div>
+<aside id="panel"><header><span id="dname"></span><button id="pclose" aria-label="Close slide list">✕</button></header><ul id="list"></ul></aside>
+<nav id="bar">
+<div class="grp"><button class="prev" title="Previous slide" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="count" title="Slide list" onclick="document.getElementById('slides').click()">1 / 1</button><button class="next" title="Next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button id="add" title="Add blank page" aria-label="Add blank page"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg></button><span class="sep"></span><button id="zout" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zoomv" title="Fit slide to screen">100%</button><button id="zin" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="grp" id="tools">
+<button data-tool="play" title="Tap: run animations, links, videos (V)" aria-label="Pointer"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></svg></button>
+<button data-tool="hand" title="Move slide (M)" aria-label="Move slide"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+<button data-tool="select" title="Select writing (S)" aria-label="Select writing"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" /><path d="M9 12h6M12 9v6"/></svg></button>
+<button data-tool="pen" title="Pen (P)" aria-label="Pen"><svg viewBox="0 0 24 24"><path d="M4 18l1-4L16 3l4 4L9 18zM13.500 5.500l4 4"/></svg></button>
+<button data-tool="hl" title="Highlighter (H)" aria-label="Highlighter"><svg viewBox="0 0 24 24"><path d="M8 13l7-10 5 4-8 9zM8 13l4 3-2 3H5z"/></svg></button>
+<button data-tool="erase" title="Eraser (E)" aria-label="Eraser"><svg viewBox="0 0 24 24"><path d="M9 19l-5-5L14 4l6 6-9 9zM8.500 9.500l6 6M9 19h11"/></svg></button>
+<button data-tool="shape" title="Shapes (G)" aria-label="Shapes"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="11"/><circle cx="15" cy="15" r="6"/></svg></button>
+<button data-tool="laser" title="Laser pointer (L)" aria-label="Laser pointer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2 2M16.400 16.400l2 2M18.400 5.600l-2 2M7.600 16.400l-2 2"/></svg></button>
+<span class="sep"></span><button id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10H9"/></svg></button><button id="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a5 5 0 000 10h5"/></svg></button></div>
+<div class="grp"><button id="save" title="Save" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button><button id="menu" title="More" aria-label="More"><svg viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.500"/></svg></button><button id="hide" title="Hide toolbar" aria-label="Hide toolbar"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><button id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="slides" title="Slide list" aria-label="Slide list"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="12" height="7"/><rect x="3" y="14" width="12" height="7"/><path d="M19 4v17"/></svg></button><button class="prev" title="Previous slide" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="next" title="Next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</nav>
+<button id="showbar" aria-label="Show toolbar"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+<div id="pop" hidden></div>
+<section id="home"><main><h1>Smart Board</h1><p>Open a PowerPoint and write on it. Works without internet, and your file stays on this computer.</p><div class="cta"><button id="openb">Open PPT or PDF</button><button id="blankb">Blank board</button></div><div id="rwrap" hidden><h2>Continue from before</h2><ul id="recent"></ul></div></main></section>
+<div id="toast" role="status"></div><div id="busy" hidden><i></i><p></p></div>
+<input id="file" type="file" accept=".pptx,.ppsx,.pptm,.ppt,.pdf,.board,image/*" hidden>
+</div>
+<script type="text/plain" id="pdfjs">/*PDFJS*/</script><script type="text/plain" id="pdfworker">/*PDFWORKER*/</script>
+<script>/*APP*/</script>
+</body></html>
