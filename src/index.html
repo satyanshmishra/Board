@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Smart Board</title>
+<html lang="en"><head><meta charset="utf-8"><title>Satyansh’s Smart Board</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes">
 <style id="mathfont">/*FONT*/</style>
-<style>
+<style>/*MARKER*/
 :root{--bg:#0f131a;--pan:#1c222d;--pan2:#28303e;--line:#36404f;--tx:#eef2f8;--mut:#9eabbf;--ac:#ffb72b;--b:56px;color-scheme:dark}
 @media(max-width:1500px){:root{--b:46px}}@media(max-width:1180px){:root{--b:38px}}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);overscroll-behavior:none}
@@ -43,11 +43,27 @@ body{font:500 15px/1.35 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;col
 #showbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:110px;height:30px;border-radius:12px 12px 0 0;background:#1c222dcc!important;display:none;place-items:center}.nobar #bar{display:none}.nobar:not(.home) #showbar{display:grid}.nobar #panel{bottom:0}
 #toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-90px);background:var(--tx);color:#10141b;padding:12px 18px;border-radius:12px;transition:transform .2s;z-index:20;max-width:min(680px,90vw);text-align:center;pointer-events:none}#toast.on{transform:translate(-50%,0)}
 #busy{position:fixed;inset:0;background:#0a0d12d9;z-index:15;display:grid;place-content:center;justify-items:center;font-size:20px}#busy i{width:46px;height:46px;border:5px solid var(--line);border-top-color:var(--ac);border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{rotate:360deg}}
-#home{position:fixed;inset:0;background:var(--bg);display:none;overflow:auto;z-index:10}.home #home{display:block}.home #bar,.home #panel{display:none}
-#home main{max-width:860px;margin:0 auto;padding:9vh 24px 40px}#home h1{font-size:38px;margin:0 0 6px;font-weight:700}#home main>p{color:var(--mut);font-size:17px;margin:0 0 28px;max-width:60ch}
-.cta{display:flex;gap:12px;flex-wrap:wrap}.ui .cta button{height:72px;padding:0 30px;border-radius:14px;font-size:20px;font-weight:600;background:var(--pan2)}.ui .cta #openb{background:var(--ac);color:#1a1200}
-#rwrap h2{font-size:17px;margin:44px 0 10px}#recent{list-style:none;margin:0;padding:0}#recent li{display:flex;border-top:1px solid var(--line)}#recent .go{flex:1;text-align:left;padding:14px 4px;min-width:0}#recent b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#recent small{color:var(--mut);font-size:14px}#recent .rm{width:52px;color:var(--mut)}
-@media(prefers-reduced-motion:reduce){#panel,#toast{transition:none}}
+#home{position:fixed;inset:0;display:none;overflow:auto;z-index:10;--y:#ffd23f;--c:#3fe3d2;--r:#ff6b6b;--chalk:#f3f1e7;background-color:#0c2b2a;background-image:radial-gradient(circle at 74% 40%,#17504a 0,transparent 58%),linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;background-attachment:local}
+.home #home{display:block}.home #bar,.home #panel{display:none}
+#art{position:fixed;right:1vw;top:50%;height:min(96vh,56vw);aspect-ratio:1;transform:translateY(-50%);fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4;pointer-events:none}
+#art text{fill:var(--chalk);stroke:none;font:italic 34px "Cambria Math","STIX Two Math",serif}#art .ax{stroke:#f3f1e7;stroke-opacity:.45;stroke-width:2.500}#art .y{stroke:var(--y)}#art .c{stroke:var(--c)}#art .r{stroke:var(--r)}#art .w{stroke:var(--chalk)}#art .dash{stroke-dasharray:3 10;stroke-width:2.500}#a-bars rect{fill:var(--r);fill-opacity:.62}
+#home main{position:relative;box-sizing:border-box;width:min(47vw,760px);min-height:100%;padding:max(5vh,28px) 0 40px clamp(24px,6vw,120px);display:flex;flex-direction:column;justify-content:center}
+#home h1{margin:0;color:var(--chalk);font-weight:800;font-size:clamp(44px,5.700vw,112px);line-height:1;letter-spacing:-.025em;white-space:nowrap}
+#home h1 span{display:block;width:max-content;font:400 1.020em/1 "Marker","Segoe Print",cursive;letter-spacing:0;color:var(--y);transform:rotate(-4deg);transform-origin:0 100%;margin-bottom:.16em}
+#swish{display:block;width:clamp(260px,29vw,560px);height:auto;margin:10px 0 0;fill:none;stroke:var(--r);stroke-width:7;stroke-linecap:round;stroke-dasharray:640;animation:ink 1s .25s cubic-bezier(.5,0,.2,1) backwards}@keyframes ink{from{stroke-dashoffset:640}}
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:42px;margin:clamp(30px,6vh,64px) 0 0 4px}
+.ui .cta button{position:relative;display:flex;align-items:center;gap:20px;width:min(100%,clamp(300px,31vw,420px));min-height:92px;padding:14px 26px;text-align:left;font-size:27px;font-weight:700;line-height:1.1;transition:transform .16s}
+.ui .cta button>svg{width:52px;height:52px;flex:none;stroke-width:2}.cta small{display:block;font-size:15px;font-weight:500;margin-top:5px}
+/* Open PPT: a small stack of slides that fans out */
+.ui #openb{background:var(--y);color:#1b1600;border-radius:8px;isolation:isolate}
+.stack{position:relative;width:min(100%,clamp(300px,31vw,420px));transform:rotate(-1.200deg)}.stack::before,.stack::after{content:"";position:absolute;inset:0;border-radius:8px;transition:transform .2s;transform-origin:4% 100%}.stack::before{background:var(--r);transform:rotate(4.500deg)}.stack::after{background:var(--c);transform:rotate(2.200deg)}.stack button{width:100%!important;z-index:1!important}
+.stack:hover::before,.stack:focus-within::before{transform:rotate(6.300deg)}.stack:hover::after,.stack:focus-within::after{transform:rotate(3.200deg)}
+/* Blank Board: a framed chalkboard with a chalk line that writes itself */
+.ui #blankb{background:#071a19;color:var(--chalk);border:7px solid #b9783f;border-radius:6px;box-shadow:inset 0 0 0 2px #05100f,0 5px 0 #7a4a22}#blankb small{color:#b9cbc6}#blankb path.ch{stroke-dasharray:60;transition:stroke-dashoffset .7s}#blankb:hover path.ch,#blankb:focus-visible path.ch{animation:chalk .8s}@keyframes chalk{from{stroke-dashoffset:60}}
+.ui .cta button:active{transform:translateY(3px)}#home .ui button:focus-visible{outline-color:#fff}
+#rwrap h2{font-size:17px;margin:44px 0 8px;color:var(--chalk)}#recent{list-style:none;margin:0;padding:0;max-width:520px}#recent li{display:flex;border-top:1px solid #ffffff2b}#recent .go{flex:1;text-align:left;padding:12px 4px;min-width:0}#recent li:hover{background:#ffffff0f}#recent b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#recent small{color:#b9cbc6;font-size:14px}#recent .rm{width:52px;color:#b9cbc6}
+@media(max-width:900px),(max-aspect-ratio:1/1){#swish{width:min(62vw,420px)}.stack,.ui .cta button{width:min(100%,400px)}#home main{width:auto;padding:40px 24px;justify-content:flex-start}#art{top:auto;bottom:-6vh;right:-12vw;height:auto;width:min(92vw,60vh);transform:none;opacity:.3}#home h1{font-size:clamp(44px,12vw,96px)}}
+@media(prefers-reduced-motion:reduce){#panel,#toast{transition:none}#swish,#blankb path.ch{animation:none!important}}
 </style></head><body class="home">
 <div id="off" aria-hidden="true"></div>
 <div id="stage"><div id="page"></div><canvas id="base"></canvas><canvas id="live"></canvas><canvas id="tip"></canvas><div id="ring" hidden></div></div>
@@ -70,7 +86,12 @@ body{font:500 15px/1.35 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;col
 </nav>
 <button id="showbar" aria-label="Show toolbar"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
 <div id="pop" hidden></div>
-<section id="home"><main><h1>Smart Board</h1><p>Open a PowerPoint and write on it. Works without internet, and your file stays on this computer.</p><div class="cta"><button id="openb">Open PPT or PDF</button><button id="blankb">Blank board</button></div><div id="rwrap" hidden><h2>Continue from before</h2><ul id="recent"></ul></div></main></section>
+<section id="home"><svg id="art" viewBox="0 0 900 900" aria-hidden="true">
+<path class="ax" d="M40 330H890M215 150V510M430 160V500"/><circle class="w" cx="215" cy="330" r="135"/><path id="a-arc" class="w" stroke-width="3"/><path id="a-link" class="w dash"/><path id="a-cos" class="c" stroke-width="6"/><path id="a-sin" class="r" stroke-width="6"/><path id="a-rad" class="y" stroke-width="6"/><path id="a-wave" class="c" stroke-width="6"/><circle id="a-p" r="10" fill="#ffd23f"/><circle id="a-q" r="10" fill="#3fe3d2"/>
+<text x="600" y="130">y = <tspan font-style="normal">sin</tspan> θ</text><text x="96" y="112">x² + y² = 1</text>
+<path id="a-cube" class="w"/><path id="a-diag" class="y" stroke-width="6"/><text x="92" y="868">d² = a² + b² + c²</text>
+<g id="a-bars"></g><path id="a-curve" class="y" stroke-width="6"/><path class="ax" d="M450 815H890M480 600V840"/><text x="590" y="868">A = ∫ f(x) dx</text>
+</svg><main><h1><span>Satyansh’s</span>Smart Board</h1><svg id="swish" viewBox="0 0 420 26" aria-hidden="true"><path d="M5 17C90 5 190 4 300 9s90 9 20 8-120 2-150 6"/></svg><div class="cta"><div class="stack"><button id="openb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4" width="19" height="12.500" rx="1.500"/><path d="M12 16.500V20M8 21l4-2 4 2M10 7.500v5.500l4.500-2.750z"/></svg><span>Open PPT<small>PowerPoint, PDF or image</small></span></button></div><button id="blankb"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ch" d="M2.500 15c2-9 4.500-9 5-3s2 6 3.500 0 3-5 3.500 0 2 4 4 1"/><path d="M17 20.500l4.500-4.500" stroke-width="3.500"/></svg><span>Blank Board<small>Start writing now</small></span></button></div><div id="rwrap" hidden><h2>Continue from before</h2><ul id="recent"></ul></div></main></section>
 <div id="toast" role="status"></div><div id="busy" hidden><i></i><p></p></div>
 <input id="file" type="file" accept=".pptx,.ppsx,.pptm,.ppt,.pdf,.board,image/*" hidden>
 </div>

@@ -1,6 +1,7 @@
 import JSZip from 'jszip';
 import { PptxViewer, RECOMMENDED_ZIP_LIMITS } from './renderer.js';
 import { SHAPES, segs, drawItem, bbox, unionBox, hit, rub, xform, inLasso } from './ink.js';
+import { art } from './home.js';
 import { parseTiming, setState, play } from './anim.js';
 import { domToImage, compose, toBlob, Pdf, store, clearCache } from './out.js';
 
@@ -443,8 +444,8 @@ async function save(kind) {
 
 /* ---------- start screen ---------- */
 async function home(on) {
-  document.body.classList.toggle('home', on); if (!on) return; document.body.classList.remove('panel'); $('#slides').classList.remove('on'); document.title = 'Smart Board'; const ul = $('#recent'); ul.replaceChildren();
-  try { const l = (await store.list()).slice(0, 8); $('#rwrap').hidden = !l.length; for (const m of l) { const b = document.createElement('li'); b.innerHTML = '<button class="go"><b></b><small></small></button><button class="rm" aria-label="Remove">✕</button>'; b.querySelector('b').textContent = m.name; const w = m.pages.filter((p) => p.items.length).length; b.querySelector('small').textContent = `${m.pages.length} slides · written on ${w} · ${new Date(m.time).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}`; b.querySelector('.go').onclick = () => openRecent(m); b.querySelector('.rm').onclick = async () => { await store.del(m.id); home(true); }; ul.appendChild(b); } } catch { $('#rwrap').hidden = true; }
+  document.body.classList.toggle('home', on); art(on); if (!on) return; document.body.classList.remove('panel'); $('#slides').classList.remove('on'); document.title = 'Satyansh’s Smart Board'; const ul = $('#recent'); ul.replaceChildren();
+  try { const l = (await store.list()).slice(0, 8); $('#rwrap').hidden = !l.length; for (const m of l) { const b = document.createElement('li'); b.innerHTML = '<button class="go"><b></b><small></small></button><button class="rm" aria-label="Remove">✕</button>'; b.querySelector('b').textContent = m.name; const w = m.pages.filter((p) => p.items.length).length; b.querySelector('small').textContent = `${m.pages.length} slide${m.pages.length > 1 ? "s" : ""} · written on ${w} · ${new Date(m.time).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}`; b.querySelector('.go').onclick = () => openRecent(m); b.querySelector('.rm').onclick = async () => { await store.del(m.id); home(true); }; ul.appendChild(b); } } catch { $('#rwrap').hidden = true; }
 }
 $('#file').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f); };
 $('#openb').onclick = () => $('#file').click();

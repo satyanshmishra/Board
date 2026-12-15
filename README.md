@@ -1,4 +1,4 @@
-# Smart Board
+# Satyansh's Smart Board
 
 Open a PowerPoint (or PDF) in Google Chrome and write on it, on a digital board, laptop or tablet. Everything is in one file, `index.html`. It works without internet and files stay on the device.
 
@@ -33,9 +33,10 @@ This rebuilds `index.html` from `src/`. Do not edit the root `index.html` by han
 | `src/ink.js` | Strokes, shapes, eraser geometry |
 | `src/anim.js` | PowerPoint animations |
 | `src/out.js` | PDF and image export, browser storage |
+| `src/home.js` | Moving maths graphics on the start screen |
 | `src/index.html` | Layout and styles |
 | `src/renderer.js` | PPTX renderer (modified copy, see below) |
 
 ## Third-party code
 
-`src/renderer.js` is [@aiden0z/pptx-renderer](https://github.com/aiden0z/pptx-renderer) 1.4.0 (Apache-2.0), changed to add more equation types, animation markers and still charts. The changes are in `tools/patch_renderer.py`. The built file also contains PDF.js, JSZip, ECharts and the STIX Two Math font. Licences are in `third_party/`.
+`src/renderer.js` is [@aiden0z/pptx-renderer](https://github.com/aiden0z/pptx-renderer) 1.4.0 (Apache-2.0), changed to add more equation types, animation markers and still charts. The changes are in `tools/patch_renderer.py`. The built file also contains PDF.js, JSZip, ECharts, and the STIX Two Math and Permanent Marker fonts. Licences are in `third_party/`.
