@@ -16,6 +16,15 @@ Open a PowerPoint (or PDF) in Google Chrome and write on it, on a digital board,
 
 Not supported: old `.ppt` files, motion paths, 3D models and slide transitions.
 
+## Teaching boards
+
+Ready-made boards show as tiles on the start page of the site. To add one:
+
+1. Put the board in `boards/<id>/index.html`, with a 640×360 `thumb.webp` beside it.
+2. Add `{ "id", "title", "note" }` at the top of `boards/boards.json`.
+
+No rebuild is needed. The source of these boards is in `tools/teaching-board/`.
+
 ## Change the code
 
 Needs Node.js and Python 3.

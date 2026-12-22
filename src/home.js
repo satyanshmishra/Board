@@ -25,3 +25,18 @@ export function art(on) {
   if (!bars.length) { const g = $('#a-bars'); for (let i = 0; i < N; i++) { const b = document.createElementNS(NS, 'rect'); b.setAttribute('x', X0 + XW * i / N + 1.5); b.setAttribute('width', XW / N - 3); g.appendChild(b); bars.push(b); } $('#a-curve').setAttribute('d', poly(Array.from({ length: 61 }, (_, i) => [X0 + XW * i / 60, Y0 - f(i / 60)]))); }
   cancelAnimationFrame(raf); raf = 0; if (on) { t0 = performance.now(); frame(t0); }
 }
+// Teaching boards: tiles come from boards/boards.json, newest first. Adding a board needs no rebuild.
+export async function boards() {
+  if (!location.protocol.startsWith('http')) return; // the downloaded single file has no boards folder
+  try {
+    const r = await fetch('boards/boards.json', { cache: 'no-cache' }); if (!r.ok) return;
+    const list = await r.json(), ul = $('#tiles'); ul.textContent = '';
+    for (const x of list) {
+      const li = document.createElement('li'), a = document.createElement('a'), d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small');
+      a.href = `boards/${encodeURIComponent(x.id)}/`; b.textContent = x.title; s.textContent = x.note || '';
+      const i = document.createElement('img'); i.src = a.getAttribute('href') + 'thumb.webp'; i.alt = ''; i.width = 640; i.height = 360; a.append(i);
+      d.append(b, s); a.append(d); li.append(a); ul.append(li);
+    }
+    $('#boards').hidden = !list.length;
+  } catch (e) { console.warn('Teaching boards list not loaded', e); }
+}

@@ -1,7 +1,7 @@
 import JSZip from 'jszip';
 import { PptxViewer, RECOMMENDED_ZIP_LIMITS } from './renderer.js';
 import { SHAPES, segs, drawItem, bbox, unionBox, hit, rub, xform, inLasso } from './ink.js';
-import { art } from './home.js';
+import { art, boards } from './home.js';
 import { parseTiming, setState, play } from './anim.js';
 import { domToImage, compose, toBlob, Pdf, store, clearCache } from './out.js';
 
@@ -461,4 +461,4 @@ addEventListener('keydown', (e) => {
 });
 addEventListener('keyup', (e) => { if (e.key === ' ') spaceDown = false; });
 new ResizeObserver(resize).observe(stage);
-makeLive(); tool('pen'); home(true); window.__board = S;
+makeLive(); tool('pen'); home(true); boards(); window.__board = S;
