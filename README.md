@@ -48,4 +48,4 @@ This rebuilds `index.html` from `src/`. Do not edit the root `index.html` by han
 
 ## Third-party code
 
-`src/renderer.js` is [@aiden0z/pptx-renderer](https://github.com/aiden0z/pptx-renderer) 1.4.0 (Apache-2.0), changed to add more equation types, animation markers and still charts. The changes are in `tools/patch_renderer.py`. The built file also contains PDF.js, JSZip, ECharts, and the STIX Two Math and Permanent Marker fonts. Licences are in `third_party/`.
+`src/renderer.js` is [@aiden0z/pptx-renderer](https://github.com/aiden0z/pptx-renderer) 1.4.0 (Apache-2.0), changed to add more equation types, animation markers and still charts. The changes are in `tools/patch_renderer.py`. The built file also contains PDF.js, JSZip, ECharts, and the STIX Two Math and Permanent Marker fonts. The 3D octants board contains three.js (MIT). Licences are in `third_party/`.
