@@ -1,0 +1,41 @@
+:root{--bg:#0E2A22;--ink:#F3FFF8;--soft:#A9CFBF;--yel:#FFE45C;--org:#FFA94D;--pnk:#FF8FA3;--blu:#4CC9FF;--grn:#3DDC97}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Poppins,"Segoe UI",sans-serif}
+.slide{position:absolute;inset:0;width:1600px}
+.bgi{background:var(--bg) url(@@BG@@) center/100% 100% no-repeat}
+.slide::after{content:"";position:absolute;left:992px;top:28px;bottom:28px;border-left:2px dashed rgba(169,207,191,.22)}
+.qb{position:absolute;left:36px;top:26px;width:932px;padding-left:92px;font-size:var(--f,29px);line-height:1.5}
+.no{position:absolute;left:0;top:-2px;min-width:72px;height:54px;padding:0 10px;border:3px solid var(--yel);border-radius:12px;color:var(--yel);font:600 32px/47px Poppins,sans-serif;text-align:center}
+.katex{font-size:1.1em;color:#FFF0A3}.st .katex,.key .katex{color:inherit}
+.eq{margin:.35em 0;white-space:nowrap}.o .katex{white-space:nowrap}
+.op{display:grid;gap:.45em 1em;margin-top:.65em;align-items:center}
+.o4{grid-template-columns:repeat(4,1fr)}.o2{grid-template-columns:1fr 1fr}.o1{grid-template-columns:1fr;gap:.1em}
+.o2 .o{font-size:.88em}.o1 .o{font-size:.92em}
+.o{display:flex;align-items:center;gap:.45em;padding:.12em .4em;margin-left:-.4em;border-radius:10px;border:2px solid transparent}
+.o b{color:var(--pnk);font-weight:600}.o .katex{color:var(--ink)}
+.show .o.ok{border-color:var(--grn);background:rgba(61,220,151,.18)}.show .o.ok b{color:var(--grn)}
+.bl{display:inline-block;min-width:130px;border-bottom:3px solid var(--pnk);text-align:center;color:transparent;font-weight:600;line-height:1.25}
+.show .bl{color:var(--grn);border-color:var(--grn)}
+.pn{position:absolute;left:36px;bottom:16px;font-size:24px;font-weight:600;color:var(--ink)}
+.ct{position:absolute;left:36px;top:22px;font-size:24px;color:var(--soft)}.ct b{color:var(--yel)}
+.cov{position:absolute;left:64px;top:90px;width:880px}
+.cov h1{font-size:62px;line-height:1.15;font-weight:600}.cov p{font-size:28px;color:var(--yel);margin:14px 0 40px}
+.cov h3{font-size:22px;font-weight:500;color:var(--soft);margin:24px 0 12px}
+.g{display:grid;grid-template-columns:repeat(10,1fr);gap:12px}
+.g a{display:block;text-decoration:none;border:2px solid var(--soft);border-radius:12px;height:66px;font:600 28px/62px Poppins,sans-serif;text-align:center;color:var(--ink);cursor:pointer}
+.g.b a{border-color:var(--pnk)}
+.key{position:absolute;left:64px;top:60px;width:880px}.key h2{font-size:42px;font-weight:600;color:var(--yel);margin-bottom:30px}
+.kg{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.kg div{border:2px solid rgba(169,207,191,.5);border-radius:12px;height:96px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:32px;font-weight:600;color:var(--grn)}.kg i{font-style:normal;color:var(--soft);font-weight:500;font-size:26px}
+.sh{position:absolute;left:36px;width:932px;display:flex;align-items:center;gap:18px;border-top:2px solid rgba(61,220,151,.55);padding-top:9px;font-size:23px;color:var(--soft)}
+.sh b{color:#0E2A22;background:var(--grn);border-radius:8px;padding:2px 14px;font-weight:600}.sh i{font-style:normal;font-weight:600;color:var(--grn)}.sh .katex{color:inherit}
+.sb{position:absolute;left:36px;width:932px;font-size:var(--sf,24px);line-height:1.42}
+.sp{position:relative;padding:0 0 11px 48px}.sp>u{position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;border:2px solid var(--yel);color:var(--yel);text-decoration:none;font:600 18px/28px Poppins,sans-serif;text-align:center}
+.sp h4{font-size:.96em;font-weight:600;color:var(--org)}.sp p{padding:3px 0}.sp .katex{color:var(--ink);font-size:1.08em}.sp strong{color:var(--grn)}
+.sp.end p:last-child,.sp.end p:last-child .katex{color:var(--yel)}
+.fg{position:absolute;right:0;top:4px;display:block}.hf .sp{width:566px}.hf .sp p{padding:2px 0}
+.nt{border:2px solid rgba(255,143,163,.6);border-radius:12px;padding:6px 14px;margin-top:2px;font-size:.86em;color:#FFD3DB;position:relative}
+.nt .katex{color:inherit}.show .bl{padding:0 8px}
+.nw{white-space:nowrap}
+.bn{margin-top:.8em;color:var(--grn);font-weight:600;font-size:.9em;visibility:hidden}.show .bn{visibility:visible}

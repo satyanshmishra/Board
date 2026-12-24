@@ -1,0 +1,19 @@
+const fs=require('fs'),k=require('katex'),D=require('./data.js'),S=D.map(d=>d.s),AN=d=>d.bonus?'Bonus':d.o?'('+'abcd'[d.a]+')':d.a;const L=JSON.parse(fs.existsSync('lay.json')?fs.readFileSync('lay.json'):'null');
+const m=t=>t.replace(/\$([^$]+)\$/g,(_,x)=>{const h=k.renderToString(x,{output:'html',throwOnError:true,strict:'error'}),n=x.replace(/\\[a-zA-Z]+/g,'#').replace(/[{}\\,\s]/g,'').length;return n<=34?'<span class="nw">'+h+'</span>':h}).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const F=JSON.parse(fs.existsSync('fit.json')?fs.readFileSync('fit.json'):'[]');
+const data=D.map((d,i)=>({src:d.src,bonus:d.bonus,q:m(d.q).replace('___',`<span class="bl">${d.a}</span>`),o:d.o&&d.o.map(m),c:d.c,a:d.a,f:F[i]||30}));
+const b64=f=>fs.readFileSync(f).toString('base64');
+let kc=fs.readFileSync('node_modules/katex/dist/katex.min.css','utf8').replace(/src:([^;}]+)/g,(_,s)=>{const f=s.match(/fonts\/[\w-]+\.woff2/)[0];return `src:url(data:font/woff2;base64,${b64('node_modules/katex/dist/'+f)}) format("woff2")`});
+const pf=[400,500,600].map(w=>`@font-face{font-family:Poppins;font-weight:${w};src:url(data:font/woff2;base64,${b64(`node_modules/@fontsource/poppins/files/poppins-latin-${w}-normal.woff2`)}) format("woff2")}`).join('');
+const css=pf+kc+(fs.readFileSync('app.css','utf8')+'.show .bl{padding:0}.bn{margin-top:.8em;color:#3DDC97;font-weight:600;font-size:.9em}').replace('@@BG@@','data:image/jpeg;base64,'+b64('bg.jpg'));
+const g=(a,b)=>Array.from({length:b-a+1},(_,i)=>`<a href="#q${a+i-1}" data-g="q${a+i-1}">${a+i}</a>`).join('');
+const cover=`<div class="cov"><h1>Geometry of Complex Numbers</h1><p>JEE Main PYQs</p><h3>Questions</h3><div class="g">${g(1,D.length)}</div></div>`;
+const keys=`<div class="key"><h2>Answer Key</h2><div class="kg">${data.map((d,i)=>`<div><i>${i+1}</i>${AN(d)}</div>`).join('')}</div></div>`;
+const opts=d=>d.o?`<div class="op o${d.c||4}">`+d.o.map((t,j)=>`<div class="o"><b>(${'abcd'[j]})</b><span>${t}</span></div>`).join('')+'</div>':'';
+const steps=S.map((q,i)=>q.map((t,j)=>`<div class="sp${j===q.length-1?' end':''}"><u>${j+1}</u><h4>${t[0]}</h4>${t.slice(1).map(x=>`<p>${m(x)}</p>`).join('')}</div>`));
+const okq=(d,i)=>`<div class="qb show" style="--f:23px"><span class="no">${i+1}</span>${d.q}${opts(d).replace(/class="o"/g,()=>`class="o${okq.n++===d.a?' ok':''}"`)}</div>`;
+const head=(d,i,p,n,top)=>`<div class="sh" style="top:${top}px"><b>Solution</b>${n>1?`<span>Part ${p+1} of ${n}</span>`:''}<i>Ans. ${AN(d)}</i>${d.src?`<span style="margin-left:auto;font-size:19px">JEE Main ${d.src}</span>`:''}</div>`;
+const SP=data.map((d,i)=>{const l=L?L[i]:{h:200,parts:[steps[i].map((_,j)=>j)]};return l.parts.map((ix,p)=>{okq.n=0;return okq(d,i)+head(d,i,p,l.parts.length,26+l.h+12)+`<div class="sb hf" style="--sf:${l.f||24}px;top:${26+l.h+12+56}px">${D[i].f}${ix.map(j=>steps[i][j]).join('')}${p===l.parts.length-1&&D[i].note?`<div class="nt">${m(D[i].note)}</div>`:''}</div>`})});
+// PDF source
+const P=[...data.flatMap((d,i)=>[0,1].map(sh=>{let n=0;return `<div class="qb${sh?' show':''}" style="--f:${d.f}px"><span class="no">${i+1}</span>${sh?d.q:d.q.replace(/(<span class="bl">)\d+/,'$1&nbsp;')}${opts(d).replace(/class="o"/g,()=>`class="o${sh&&n++===d.a?' ok':''}"`)}${sh&&d.bonus?'<p class="bn">Bonus: no option is correct (minimum value = 0)</p>':''}</div>`})),keys];
+fs.writeFileSync('qa.html',`<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Complex Numbers: Geometry PYQs</title><style>${css}@page{size:1600px 900px;margin:0}html,body{height:auto;-webkit-print-color-adjust:exact}.pg{position:relative;width:1600px;height:900px;overflow:hidden;break-after:page}.pg:last-child{break-after:auto}</style>`+P.map((h,i)=>`<section class="pg bgi" ${h.startsWith('<div class="qb" ')?`id="q${h.match(/"no">(\d+)/)[1]-1}"`:''}><div class="slide">${h}<div class="pn">Page ${i+1}</div></div></section>`).join(''));
