@@ -1,0 +1,10 @@
+const fs=require('fs'),K=require('katex'),D=require('./data2.js');
+const r=s=>s.replace(/\$\$([^$]+)\$\$/g,(_,m)=>K.renderToString(m,{displayMode:true,output:'html'})).replace(/\$([^$]+)\$/g,(_,m)=>K.renderToString(m,{output:'html'}));
+D.forEach(p=>{const m=p.q.match(/\$\$([^$]+)\$\$/)||p.q.match(/\$(g\(x\)=[^$]+)\$/);p.fnh=K.renderToString(m[1],{displayMode:true,output:'html'});
+p.dom=p.s;p.dom=p.type=='max'?'Neela ball f par chalega aur peele bar ko upar dhakelega. Bar = ab tak ki sabse badi value.':'Neela ball f par chalega aur peele bar ko neeche dhakelega. Bar = ab tak ki sabse chhoti value.';
+p.q=r(p.q);p.end=r(p.end);p.stops.forEach(s=>s.c=r(s.c));if(p.sol)p.sol=p.sol.map(r);if(p.opts)p.opts=p.opts.map(r)});
+let css=fs.readFileSync('node_modules/katex/dist/katex.min.css','utf8');const b=f=>fs.readFileSync(f).toString('base64');
+css=css.replace(/@font-face\{[^}]*\}/g,b1=>{const f=b1.match(/fonts\/(KaTeX_[\w-]+)\.woff2/)[1];if(!/Main-(Regular|Bold)|Math-Italic|Size|AMS/.test(f))return'';return b1.replace(/src:[^;}]*/,`src:url(data:font/woff2;base64,${b('node_modules/katex/dist/fonts/'+f+'.woff2')}) format("woff2")`)});
+for(const w of[400,600])css+=`@font-face{font-family:Poppins;font-weight:${w};src:url(data:font/woff2;base64,${b(`node_modules/@fontsource/poppins/files/poppins-latin-${w}-normal.woff2`)}) format("woff2")}`;
+const o=fs.readFileSync('app.html','utf8').replace('/*CSS*/',()=>css).replace('/*DATA*/',()=>JSON.stringify(D).replace(/</g,'\\u003c'));
+fs.writeFileSync('Running Max Min Functions.html',o);console.log(o.length);
