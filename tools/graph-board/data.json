@@ -1,0 +1,1275 @@
+[
+ {
+  "q": "Let the function $f(x)=\\dfrac x3+\\dfrac3x+3$, $x\\ne0$ be strictly increasing in $(-\\infty,\\alpha_1)\\cup(\\alpha_2,\\infty)$ and strictly decreasing in $(\\alpha_3,\\alpha_4)\\cup(\\alpha_4,\\alpha_5)$. Then $\\displaystyle\\sum_{i=1}^{5}\\alpha_i^2$ is equal to",
+  "src": "JEE Main 2025 (8 Apr, Shift 2)",
+  "fig": 16,
+  "gr": {
+   "l": [
+    {
+     "h": "$\\frac x3+\\frac3x+3$",
+     "e": "x/3+3/x+3"
+    }
+   ],
+   "v": [
+    -10,
+    10,
+    -5,
+    11
+   ]
+  },
+  "sol": [
+   [
+    "Differentiate",
+    "$f'(x)=\\dfrac13-\\dfrac3{x^2}=\\dfrac{x^2-9}{3x^2}$, so $f'(x)=0$ at $x=\\pm3$."
+   ],
+   [
+    "Draw the graph",
+    "The graph breaks at $x=0$. Turning points are $(-3,1)$ and $(3,5)$."
+   ],
+   [
+    "Read rising and falling parts",
+    "Rising (green): $(-\\infty,-3)\\cup(3,\\infty)$",
+    "Falling (red): $(-3,0)\\cup(0,3)$"
+   ],
+   [
+    "Add the squares",
+    "$\\alpha_1,\\dots,\\alpha_5=-3,\\,3,\\,-3,\\,0,\\,3$",
+    "$\\sum\\alpha_i^2=9+9+9+0+9=36$"
+   ]
+  ],
+  "o": [
+   "$40$",
+   "$28$",
+   "$36$",
+   "$48$"
+  ],
+  "c": 4,
+  "a": [
+   2
+  ]
+ },
+ {
+  "q": "The function $f(x)=\\dfrac x{x^2-6x-16}$, $x\\in R-\\{-2,8\\}$",
+  "src": "JEE Main 2024 (29 Jan, Shift 2)",
+  "fig": 17,
+  "gr": {
+   "l": [
+    {
+     "h": "$\\dfrac{x}{x^2-6x-16}$",
+     "e": "x/(x^2-6x-16)"
+    }
+   ],
+   "v": [
+    -10,
+    17,
+    -2,
+    2
+   ]
+  },
+  "sol": [
+   [
+    "Asymptotes",
+    "$x^2-6x-16=(x+2)(x-8)$, so the vertical asymptotes are $x=-2$ and $x=8$. The $x$-axis is the horizontal asymptote."
+   ],
+   [
+    "Sign of the derivative",
+    "$f'(x)=\\dfrac{-(x^2+16)}{(x^2-6x-16)^2}<0$ everywhere in the domain."
+   ],
+   [
+    "Read the graph",
+    "All three branches fall, so $f$ decreases in $(-\\infty,-2)\\cup(-2,8)\\cup(8,\\infty)$."
+   ]
+  ],
+  "o": [
+   "decreases in $(-2,8)$ and increases in $(-\\infty,-2)\\cup(8,\\infty)$",
+   "decreases in $(-\\infty,-2)$ and increases in $(8,\\infty)$",
+   "increases in $(-\\infty,-2)\\cup(-2,8)\\cup(8,\\infty)$",
+   "decreases in $(-\\infty,-2)\\cup(-2,8)\\cup(8,\\infty)$"
+  ],
+  "c": 1,
+  "a": [
+   3
+  ]
+ },
+ {
+  "q": "The function $f(x)=(3x-7)x^{2/3}$, $x\\in R$, is increasing for all $x$ lying in",
+  "src": "JEE Main 2020 (3 Sep, Shift 1)",
+  "fig": 18,
+  "gr": {
+   "l": [
+    {
+     "h": "$(3x-7)\\,x^{2/3}$",
+     "e": "(3x-7)x^(2/3)"
+    }
+   ],
+   "v": [
+    -1.5,
+    3.5,
+    -7,
+    4.5
+   ]
+  },
+  "sol": [
+   [
+    "Differentiate",
+    "$f'(x)=3x^{2/3}+\\dfrac23(3x-7)x^{-1/3}=\\dfrac{15x-14}{3x^{1/3}}$"
+   ],
+   [
+    "Sign changes",
+    "Critical points: $x=0$ ($f'$ does not exist) and $x=\\dfrac{14}{15}$. The signs are $+,\\,-,\\,+$."
+   ],
+   [
+    "Read the graph",
+    "It rises to a sharp point at the origin, falls till $x=\\dfrac{14}{15}$, then rises.",
+    "Increasing on $(-\\infty,0)\\cup\\left(\\dfrac{14}{15},\\infty\\right)$"
+   ]
+  ],
+  "o": [
+   "$(-\\infty,0)\\cup\\left(\\dfrac{14}{15},\\infty\\right)$",
+   "$(-\\infty,0)\\cup\\left(\\dfrac37,\\infty\\right)$",
+   "$\\left(-\\infty,\\dfrac{14}{15}\\right)$",
+   "$\\left(-\\infty,-\\dfrac{14}{15}\\right)\\cup(0,\\infty)$"
+  ],
+  "c": 2,
+  "a": [
+   0
+  ]
+ },
+ {
+  "q": "Let $f:R\\to R$ be defined as $f(x)=\\begin{cases}-\\dfrac43x^3+2x^2+3x, & x>0\\\\3xe^x, & x\\le0\\end{cases}$. Then $f$ is increasing function in the interval",
+  "src": "JEE Main 2021 (22 Jul, Shift 2)",
+  "fig": 19,
+  "gr": {
+   "l": [
+    {
+     "h": "Left piece: $3xe^x$",
+     "e": "3xe^x, x<=0",
+     "c": "#FFE45C"
+    },
+    {
+     "h": "Right piece: cubic",
+     "e": "-4x^3/3+2x^2+3x, x>0",
+     "c": "#4CC9FF"
+    },
+    {
+     "h": "Full graph",
+     "e": "3xe^x, x<=0 ; -4x^3/3+2x^2+3x, x>0"
+    }
+   ],
+   "v": [
+    -4,
+    3.4,
+    -2.5,
+    5.8
+   ]
+  },
+  "sol": [
+   [
+    "Left piece, x ≤ 0",
+    "$f'(x)=3e^x(1+x)$: lowest point at $x=-1$, rising on $(-1,0)$."
+   ],
+   [
+    "Right piece, x > 0",
+    "$f'(x)=-4x^2+4x+3=-(2x-3)(2x+1)$: rising on $\\left(0,\\dfrac32\\right)$, peak at $x=\\dfrac32$."
+   ],
+   [
+    "Join the pieces",
+    "Both pieces meet at the origin, so the rising part is one interval: $\\left(-1,\\dfrac32\\right)$."
+   ]
+  ],
+  "o": [
+   "$\\left(-1,\\dfrac32\\right)$",
+   "$\\left(-\\dfrac12,2\\right)$",
+   "$(0,2)$",
+   "$(-3,-1)$"
+  ],
+  "c": 4,
+  "a": [
+   0
+  ]
+ },
+ {
+  "q": "Let $f:R\\to R$ be defined as $f(x)=\\begin{cases}-55x, & \\text{if }x<-5\\\\2x^3-3x^2-120x, & \\text{if }-5\\le x\\le4\\\\2x^3-3x^2-36x-336, & \\text{if }x>4\\end{cases}$. Let $A=\\{x\\in R:f\\text{ is increasing}\\}$. Then $A$ is equal to",
+  "src": "JEE Main 2021 (24 Feb, Shift 2)",
+  "fig": 20,
+  "gr": {
+   "l": [
+    {
+     "h": "Line: $-55x$",
+     "e": "-55x, x<-5",
+     "c": "#FFE45C"
+    },
+    {
+     "h": "First cubic",
+     "e": "2x^3-3x^2-120x, -5<=x<=4",
+     "c": "#4CC9FF"
+    },
+    {
+     "h": "Second cubic",
+     "e": "2x^3-3x^2-36x-336, x>4",
+     "c": "#FFA94D"
+    },
+    {
+     "h": "Full graph",
+     "e": "-55x, x<-5 ; 2x^3-3x^2-120x, -5<=x<=4 ; 2x^3-3x^2-36x-336, x>4"
+    }
+   ],
+   "v": [
+    -9,
+    9,
+    -480,
+    480
+   ]
+  },
+  "sol": [
+   [
+    "Line, x < −5",
+    "Slope $-55$: falling."
+   ],
+   [
+    "First cubic, −5 ≤ x ≤ 4",
+    "$f'(x)=6(x-5)(x+4)$: rising on $(-5,-4)$, falling on $(-4,4)$."
+   ],
+   [
+    "Second cubic, x > 4",
+    "$f'(x)=6(x-3)(x+2)>0$: rising."
+   ],
+   [
+    "Read the graph",
+    "The pieces join at $(-5,275)$ and $(4,-400)$. Rising parts: $A=(-5,-4)\\cup(4,\\infty)$."
+   ]
+  ],
+  "o": [
+   "$(-5,\\infty)$",
+   "$(-\\infty,-5)\\cup(-4,\\infty)$",
+   "$(-5,-4)\\cup(4,\\infty)$",
+   "$(-\\infty,-5)\\cup(4,\\infty)$"
+  ],
+  "c": 2,
+  "a": [
+   2
+  ]
+ },
+ {
+  "q": "Let $f(x)=\\sin^4x+\\cos^4x$. Then $f$ is an increasing function in the interval",
+  "src": "JEE Main 2016 (Online)",
+  "fig": 21,
+  "gr": {
+   "l": [
+    {
+     "h": "$\\sin^4x+\\cos^4x$",
+     "e": "sin(x)^4+cos(x)^4"
+    },
+    {
+     "h": "$\\frac34+\\frac14\\cos4x$",
+     "e": "3/4+cos(4x)/4",
+     "d": 1,
+     "c": "#FFE45C"
+    }
+   ],
+   "v": [
+    -0.3,
+    2.8,
+    -0.2,
+    1.3
+   ],
+   "pi": 1
+  },
+  "sol": [
+   [
+    "Simplify",
+    "$\\sin^4x+\\cos^4x=1-2\\sin^2x\\cos^2x=1-\\dfrac12\\sin^22x$",
+    "$=\\dfrac34+\\dfrac14\\cos4x$"
+   ],
+   [
+    "Draw the wave",
+    "A cosine wave of period $\\dfrac{2\\pi}4=\\dfrac\\pi2$, moving between $\\dfrac12$ and $1$."
+   ],
+   [
+    "Read the graph",
+    "It falls on $\\left(0,\\dfrac\\pi4\\right)$, rises on $\\left(\\dfrac\\pi4,\\dfrac\\pi2\\right)$ and falls on $\\left(\\dfrac\\pi2,\\dfrac{3\\pi}4\\right)$.",
+    "So $f$ is increasing in $\\left(\\dfrac\\pi4,\\dfrac\\pi2\\right)$."
+   ]
+  ],
+  "o": [
+   "$\\left(\\dfrac{5\\pi}8,\\dfrac{3\\pi}4\\right)$",
+   "$\\left(\\dfrac\\pi2,\\dfrac{5\\pi}8\\right)$",
+   "$\\left(\\dfrac\\pi4,\\dfrac\\pi2\\right)$",
+   "$\\left(0,\\dfrac\\pi4\\right)$"
+  ],
+  "c": 4,
+  "a": [
+   2
+  ]
+ },
+ {
+  "q": "Let $f(x)=e^x-x$ and $g(x)=x^2-x$, $\\forall x\\in R$. Then the set of all $x\\in R$, where the function $h(x)=(f\\circ g)(x)$ is increasing, is :",
+  "src": "JEE Main 2019 (10 Apr, Shift 1)",
+  "fig": 22,
+  "gr": {
+   "l": [
+    {
+     "h": "Outer: $y=e^x-x$",
+     "e": "e^x-x",
+     "d": 1,
+     "c": "#FFE45C"
+    },
+    {
+     "h": "Inner: $y=x^2-x$",
+     "e": "x^2-x",
+     "d": 1,
+     "c": "#FF8FA3"
+    },
+    {
+     "h": "$h(x)=f(g(x))$",
+     "e": "e^(x^2-x)-(x^2-x)"
+    }
+   ],
+   "v": [
+    -2.2,
+    2.6,
+    -0.6,
+    3.6
+   ]
+  },
+  "sol": [
+   [
+    "Outer graph f(u)",
+    "$f'(u)=e^u-1$: $f$ falls for $u<0$ and rises for $u>0$."
+   ],
+   [
+    "Inner graph u = x² − x",
+    "$u<0$ on $(0,1)$; $u$ falls till $x=\\dfrac12$ and then rises."
+   ],
+   [
+    "Combine",
+    "$h$ rises when both rise: $u>0$ and $u$ rising, so $x\\ge1$.",
+    "$h$ also rises when both fall: $u<0$ and $u$ falling, so $0\\le x\\le\\dfrac12$."
+   ],
+   [
+    "Answer",
+    "$\\left[0,\\dfrac12\\right]\\cup[1,\\infty)$"
+   ]
+  ],
+  "o": [
+   "$\\left[\\dfrac{-1}2,0\\right]\\cup[1,\\infty)$",
+   "$[0,\\infty)$",
+   "$\\left[0,\\dfrac12\\right]\\cup[1,\\infty)$",
+   "$\\left[-1,\\dfrac{-1}2\\right]\\cup\\left[\\dfrac12,\\infty\\right)$"
+  ],
+  "c": 2,
+  "a": [
+   2
+  ]
+ },
+ {
+  "q": "For the function $f(x)=(\\cos x)-x+1$, $x\\in R$, between the following two statements<br>(S1) $f(x)=0$ for only one value of $x$ in $[0,\\pi]$.<br>(S2) $f(x)$ is decreasing in $\\left[0,\\dfrac\\pi2\\right]$ and increasing in $\\left[\\dfrac\\pi2,\\pi\\right]$.",
+  "src": "JEE Main 2024 (8 Apr, Shift 1)",
+  "fig": 23,
+  "gr": {
+   "l": [
+    {
+     "h": "$y=\\cos x$",
+     "e": "cos(x)",
+     "c": "#4CC9FF"
+    },
+    {
+     "h": "$y=x-1$",
+     "e": "x-1",
+     "c": "#FFE45C"
+    },
+    {
+     "h": "$f(x)=\\cos x-x+1$",
+     "e": "cos(x)-x+1",
+     "c": "#FF8FA3"
+    }
+   ],
+   "v": [
+    -0.6,
+    3.8,
+    -2.6,
+    3
+   ],
+   "pi": 1
+  },
+  "sol": [
+   [
+    "Statement S1: split into two graphs",
+    "$f(x)=0\\Rightarrow\\cos x=x-1$",
+    "$y=\\cos x$ and $y=x-1$ meet only once in $[0,\\pi]$, so S1 is **true**."
+   ],
+   [
+    "Statement S2: use the gap",
+    "$f(x)$ = height of $\\cos x$ minus height of $x-1$.",
+    "In $[0,\\pi]$ the first falls and the second rises, so $f$ keeps decreasing. S2 is **false**."
+   ],
+   [
+    "Check",
+    "$f'(x)=-\\sin x-1\\le0$. Only S1 is correct."
+   ]
+  ],
+  "o": [
+   "Only (S2) is correct.",
+   "Both (S1) and (S2) are incorrect.",
+   "Only (S1) is correct.",
+   "Both (S1) and (S2) are correct."
+  ],
+  "c": 2,
+  "a": [
+   2
+  ]
+ },
+ {
+  "q": "The real number $k$ for which the equation $2x^3+3x+k=0$ has two distinct real roots in $[0,1]$",
+  "src": "JEE Main 2013",
+  "fig": 24,
+  "gr": {
+   "l": [
+    {
+     "h": "$2x^3+3x$",
+     "e": "2x^3+3x"
+    }
+   ],
+   "v": [
+    -2,
+    2,
+    -7,
+    7
+   ],
+   "k": 2.5
+  },
+  "sol": [
+   [
+    "Separate k",
+    "$2x^3+3x=-k$: the curve $y=2x^3+3x$ cut by a horizontal line $y=-k$."
+   ],
+   [
+    "Shape of the curve",
+    "$y'=6x^2+3>0$, so the graph always rises."
+   ],
+   [
+    "Move the line",
+    "A horizontal line cuts it exactly once, at any height.",
+    "Two distinct roots are never possible, so such a $k$ does not exist."
+   ]
+  ],
+  "o": [
+   "lies between $2$ and $3$",
+   "lies between $-1$ and $0$",
+   "does not exist",
+   "lies between $1$ and $2$"
+  ],
+  "c": 2,
+  "a": [
+   2
+  ]
+ },
+ {
+  "q": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be a twice differentiable function such that $f''(x)>0$ for all $x\\in\\mathbb{R}$ and $f'(a-1)=0$, where $a$ is a real number. Let $g(x)=f(\\tan^2x-2\\tan x+a)$, $0<x<\\dfrac\\pi2$. Consider the following two statements:<br> (I) $g$ is increasing in $\\left(0,\\dfrac\\pi4\\right)$<br> (II) $g$ is decreasing in $\\left(\\dfrac\\pi4,\\dfrac\\pi2\\right)$<br> Then,",
+  "src": "JEE Main 2026 (21 Jan, Shift 2)",
+  "fig": 25,
+  "gr": {
+   "l": [
+    {
+     "h": "Example of $f$ with $a=1$: $x^2$",
+     "e": "x^2",
+     "d": 1,
+     "c": "#FFE45C"
+    },
+    {
+     "h": "$u=\\tan^2x-2\\tan x+1$",
+     "e": "tan(x)^2-2tan(x)+1, 0<x<pi/2",
+     "d": 1,
+     "c": "#FF8FA3"
+    },
+    {
+     "h": "$g(x)=f(u)$",
+     "e": "(tan(x)^2-2tan(x)+1)^2, 0<x<pi/2"
+    }
+   ],
+   "v": [
+    -0.3,
+    1.8,
+    -0.5,
+    3
+   ],
+   "pi": 1
+  },
+  "sol": [
+   [
+    "Inner function",
+    "Put $t=\\tan x$: $u=t^2-2t+a=(t-1)^2+a-1\\ge a-1$."
+   ],
+   [
+    "Graph of f",
+    "$f''>0$ and $f'(a-1)=0$, so $f$ is a valley with its lowest point at $a-1$. Since $u\\ge a-1$, only its rising side is used."
+   ],
+   [
+    "So g moves exactly as u does",
+    "$u$ falls for $t<1$ and rises for $t>1$, and $t=1$ at $x=\\dfrac\\pi4$."
+   ],
+   [
+    "Answer",
+    "$g$ decreases in $\\left(0,\\dfrac\\pi4\\right)$ and increases in $\\left(\\dfrac\\pi4,\\dfrac\\pi2\\right)$. Both statements are false."
+   ]
+  ],
+  "o": [
+   "Only (II) is True",
+   "Only (I) is True",
+   "Both (I) and (II) are True",
+   "Neither (I) nor (II) is True"
+  ],
+  "c": 2,
+  "a": [
+   3
+  ]
+ },
+ {
+  "q": "If the set of all values of $a$, for which the equation $5x^3-15x-a=0$ has three distinct real roots, is the interval $(\\alpha,\\beta)$, then $\\beta-2\\alpha$ is equal to ___.",
+  "src": "JEE Main 2025 (23 Jan, Shift 1)",
+  "fig": 1,
+  "gr": {
+   "l": [
+    {
+     "h": "$5x^3-15x$",
+     "e": "5x^3-15x"
+    }
+   ],
+   "v": [
+    -3,
+    3,
+    -16,
+    16
+   ],
+   "k": 4
+  },
+  "sol": [
+   [
+    "Separate a",
+    "$5x^3-15x=a$: the curve $y=5x^3-15x$ cut by the line $y=a$."
+   ],
+   [
+    "Turning points",
+    "$y'=15(x^2-1)$: local max $(-1,10)$, local min $(1,-10)$."
+   ],
+   [
+    "Move the line",
+    "Three cuts only when the line is between the two turning points: $-10<a<10$."
+   ],
+   [
+    "Answer",
+    "$\\alpha=-10,\\ \\beta=10\\Rightarrow\\beta-2\\alpha=10+20=30$"
+   ]
+  ],
+  "a": "30"
+ },
+ {
+  "q": "The number of distinct real roots of the equation $3x^4+4x^3-12x^2+4=0$ is ___.",
+  "src": "JEE Main 2021 (27 Aug, Shift 1)",
+  "fig": 2,
+  "gr": {
+   "l": [
+    {
+     "h": "$3x^4+4x^3-12x^2+4$",
+     "e": "3x^4+4x^3-12x^2+4"
+    }
+   ],
+   "v": [
+    -3.5,
+    2.8,
+    -32,
+    14
+   ],
+   "k": 0
+  },
+  "sol": [
+   [
+    "Turning points",
+    "$f'(x)=12x^3+12x^2-24x=12x(x+2)(x-1)$"
+   ],
+   [
+    "Heights",
+    "$f(-2)=-28$ (min), $\\quad f(0)=4$ (max), $\\quad f(1)=-1$ (min)"
+   ],
+   [
+    "Count the cuts",
+    "Both ends go up. The peak is above the $x$-axis and both valleys are below it.",
+    "So the graph cuts the $x$-axis $4$ times."
+   ]
+  ],
+  "a": "4"
+ },
+ {
+  "q": "Let $f:R\\to R$ be a function defined by $f(x)=(x-3)^{n_1}(x-5)^{n_2}$, $n_1,n_2\\in N$. Then, which of the following is not true?",
+  "src": "JEE Main 2022 (29 Jun, Shift 2)",
+  "fig": 3,
+  "gr": {
+   "l": [
+    {
+     "h": "(A) $(x-3)^3(x-5)^4$",
+     "e": "(x-3)^3(x-5)^4"
+    },
+    {
+     "h": "(B) $(x-3)^4(x-5)^3$",
+     "e": "(x-3)^4(x-5)^3"
+    },
+    {
+     "h": "(C) $(x-3)^3(x-5)^5$",
+     "e": "(x-3)^3(x-5)^5"
+    },
+    {
+     "h": "(D) $(x-3)^4(x-5)^6$",
+     "e": "(x-3)^4(x-5)^6"
+    }
+   ],
+   "v": [
+    2,
+    6,
+    -1.6,
+    1.6
+   ]
+  },
+  "sol": [
+   [
+    "Even and odd powers",
+    "Even power: the graph touches the axis. Odd power: it crosses the axis."
+   ],
+   [
+    "Move left from x > 5, where f > 0",
+    "If $n_2$ is even, $f$ stays above the axis on $(3,5)$, so there is a local max.",
+    "If $n_2$ is odd, $f$ goes below the axis on $(3,5)$, so there is a local min."
+   ],
+   [
+    "Check the options",
+    "In (c), $n_2=5$ is odd, so there is a local min, not a max. (c) is **not true**."
+   ]
+  ],
+  "o": [
+   "For $n_1=3$, $n_2=4$, there exists $\\alpha\\in(3,5)$ where $f$ attains local maxima.",
+   "For $n_1=4$, $n_2=3$, there exists $\\alpha\\in(3,5)$ where $f$ attains local minima.",
+   "For $n_1=3$, $n_2=5$, there exists $\\alpha\\in(3,5)$ where $f$ attains local maxima.",
+   "For $n_1=4$, $n_2=6$, there exists $\\alpha\\in(3,5)$ where $f$ attains local maxima."
+  ],
+  "c": 1,
+  "a": [
+   2
+  ]
+ },
+ {
+  "q": "Let $f:R\\to R$ be a function defined by $f(x)=||x+2|-2|x||$. If $m$ is the number of points of local minima and $n$ is the number of points of local maxima of $f$, then $m+n$ is",
+  "src": "JEE Main 2025 (3 Apr, Shift 2)",
+  "fig": 4,
+  "gr": {
+   "l": [
+    {
+     "h": "Inside: $|x+2|-2|x|$",
+     "e": "|x+2|-2|x|",
+     "d": 1,
+     "c": "#FFE45C"
+    },
+    {
+     "h": "$\\big||x+2|-2|x|\\big|$",
+     "e": "||x+2|-2|x||"
+    }
+   ],
+   "v": [
+    -6,
+    7,
+    -5,
+    6
+   ]
+  },
+  "sol": [
+   [
+    "Draw the inside: |x+2| − 2|x|",
+    "Slopes are $1,\\ 3,\\ -1$, with corners at $(-2,-4)$ and $(0,2)$. Zeros: $x=-\\dfrac23$ and $x=2$."
+   ],
+   [
+    "Outer modulus",
+    "Fold the part below the $x$-axis upward."
+   ],
+   [
+    "Count",
+    "Minima at $x=-\\dfrac23,\\ 2$, so $m=2$. Maximum at $x=0$, so $n=1$.",
+    "At $x=-2$ only the slope changes, so it is not an extremum.",
+    "$m+n=3$"
+   ]
+  ],
+  "o": [
+   "$3$",
+   "$4$",
+   "$5$",
+   "$2$"
+  ],
+  "c": 4,
+  "a": [
+   0
+  ]
+ },
+ {
+  "q": "Let $f(x)=|(x-1)(x^2-2x-3)|+x-3$, $x\\in\\mathbb R$. If $m$ and $M$ are respectively the number of points of local minimum and local maximum of $f$ in the interval $(0,4)$, then $m+M$ is equal to ___.",
+  "src": "JEE Main 2022 (25 Jun, Shift 2)",
+  "fig": 5,
+  "gr": {
+   "l": [
+    {
+     "h": "Inside: $(x-1)(x^2-2x-3)$",
+     "e": "(x-1)(x^2-2x-3)",
+     "d": 1,
+     "c": "#FFE45C"
+    },
+    {
+     "h": "$f(x)$ on $(0,4)$",
+     "e": "|(x-1)(x^2-2x-3)|+x-3, 0<x<4"
+    }
+   ],
+   "v": [
+    -1,
+    4.6,
+    -5.5,
+    7
+   ]
+  },
+  "sol": [
+   [
+    "Open the modulus",
+    "$(x-1)(x^2-2x-3)=(x+1)(x-1)(x-3)$ changes sign at $x=1$ and $x=3$."
+   ],
+   [
+    "Pieces on (0, 4)",
+    "$f=x^2(x-3)$ on $(0,1]\\cup[3,4)$",
+    "$f=(x-3)(2-x^2)$ on $[1,3]$"
+   ],
+   [
+    "Count",
+    "Corners at $x=1$ and $x=3$ are minima. Between them there is one smooth maximum at $x=1+\\dfrac{\\sqrt{15}}3$.",
+    "$m+M=2+1=3$"
+   ]
+  ],
+  "a": "3"
+ },
+ {
+  "q": "Let $f:R\\to R$ be defined by $f(x)=\\begin{cases}k-2x, & \\text{if }x\\le-1\\\\2x+3, & \\text{if }x>-1\\end{cases}$. If $f$ has a local minimum at $x=-1$, then a possible value of $k$ is",
+  "src": "AIEEE 2010",
+  "fig": 6,
+  "gr": {
+   "l": [
+    {
+     "h": "Right branch: $2x+3$",
+     "e": "2x+3, x>-1",
+     "c": "#4CC9FF"
+    },
+    {
+     "h": "Left branch: $k-2x$",
+     "e": "k-2x, x<=-1",
+     "c": "#FFE45C"
+    },
+    {
+     "h": "Full graph",
+     "e": "k-2x, x<=-1 ; 2x+3, x>-1",
+     "c": "#FF8FA3"
+    }
+   ],
+   "v": [
+    -4,
+    3,
+    -2.5,
+    7.5
+   ],
+   "k": 1,
+   "kr": [
+    -3,
+    2
+   ]
+  },
+  "sol": [
+   [
+    "Right branch",
+    "$2x+3$ starts from the open point $(-1,1)$ and rises."
+   ],
+   [
+    "Left branch",
+    "$k-2x$ falls to the solid point $(-1,\\,k+2)$."
+   ],
+   [
+    "Slide the left branch (change k)",
+    "For a local min, the solid point must not be above the open point:",
+    "$k+2\\le1\\Rightarrow k\\le-1$"
+   ],
+   [
+    "Answer",
+    "Among the options, only $k=-1$ is possible."
+   ]
+  ],
+  "o": [
+   "$1$",
+   "$0$",
+   "$-1/2$",
+   "$-1$"
+  ],
+  "c": 4,
+  "a": [
+   3
+  ]
+ },
+ {
+  "q": "Let $f(x)=\\begin{cases}x^3-x^2+10x-7, & x\\le1\\\\-2x+\\log_2(b^2-4), & x>1\\end{cases}$. Then the set of all values of $b$, for which $f(x)$ has maximum value at $x=1$, is",
+  "src": "JEE Main 2022 (26 Jul, Shift 1)",
+  "fig": 7,
+  "gr": {
+   "l": [
+    {
+     "h": "Left branch: cubic",
+     "e": "x^3-x^2+10x-7, x<=1",
+     "c": "#4CC9FF"
+    },
+    {
+     "h": "Right: $-2x+a,\\ a=\\log_2(b^2-4)$",
+     "e": "-2x+a, x>1",
+     "c": "#FFE45C"
+    },
+    {
+     "h": "Full graph",
+     "e": "x^3-x^2+10x-7, x<=1 ; -2x+a, x>1",
+     "c": "#FF8FA3"
+    }
+   ],
+   "v": [
+    -1,
+    4,
+    -6,
+    7
+   ],
+   "a": [
+    2,
+    8,
+    4
+   ]
+  },
+  "sol": [
+   [
+    "Left branch",
+    "$f'(x)=3x^2-2x+10>0$, so it rises to the solid point $(1,3)$."
+   ],
+   [
+    "Right branch",
+    "A falling line that starts from the open point $\\big(1,\\,-2+\\log_2(b^2-4)\\big)$."
+   ],
+   [
+    "Slide the right branch",
+    "For a maximum at $x=1$, the open point must not be above $3$:",
+    "$-2+\\log_2(b^2-4)\\le3\\Rightarrow0<b^2-4\\le32$"
+   ],
+   [
+    "Answer",
+    "$4<b^2\\le36\\Rightarrow b\\in[-6,-2)\\cup(2,6]$"
+   ]
+  ],
+  "o": [
+   "$(-6,-2)$",
+   "$(2,6)$",
+   "$[-6,-2)\\cup(2,6]$",
+   "$[-\\sqrt6,-2)\\cup(2,\\sqrt6]$"
+  ],
+  "c": 2,
+  "a": [
+   2
+  ]
+ },
+ {
+  "q": "Let a function $g:[0,4]\\to R$ be defined as $g(x)=\\begin{cases}\\max\\limits_{0\\le t\\le x}\\{t^3-6t^2+9t-3\\}, & 0\\le x\\le3\\\\4-x, & 3<x\\le4\\end{cases}$, then the number of points in the interval $(0,4)$, where $g(x)$ is NOT differentiable, is ___.",
+  "src": "JEE Main 2021 (20 Jul, Shift 2)",
+  "fig": 8,
+  "gr": {
+   "l": [
+    {
+     "h": "$t^3-6t^2+9t-3$",
+     "e": "x^3-6x^2+9x-3",
+     "d": 1,
+     "c": "#FFE45C"
+    },
+    {
+     "h": "Graph of $g(x)$",
+     "e": "x^3-6x^2+9x-3, 0<=x<=1 ; 1, 1<x<=3 ; 4-x, 3<x<=4"
+    }
+   ],
+   "v": [
+    -0.7,
+    4.7,
+    -4,
+    2.5
+   ]
+  },
+  "sol": [
+   [
+    "Draw the cubic",
+    "Derivative $3(t-1)(t-3)$: it rises to the peak $(1,1)$, then falls till $t=3$."
+   ],
+   [
+    "Keep the highest value so far",
+    "On $[0,1]$ it is the cubic itself. On $[1,3]$ it stays at $1$."
+   ],
+   [
+    "Join 4 − x for x > 3",
+    "At $x=1$ both slopes are $0$: smooth.",
+    "At $x=3$ the slopes are $0$ and $-1$: corner."
+   ],
+   [
+    "Answer",
+    "$g$ is not differentiable at only $1$ point."
+   ]
+  ],
+  "a": "1"
+ },
+ {
+  "q": "The number of critical points of the function $f(x)=\\begin{cases}\\left|\\dfrac{\\sin x}{x}\\right|, & x\\ne0\\\\1, & x=0\\end{cases}$ in the interval $(-2\\pi,2\\pi)$ is equal to:",
+  "src": "JEE Main 2026 (2 Apr, Shift 1)",
+  "fig": 9,
+  "gr": {
+   "l": [
+    {
+     "h": "$\\left|\\frac{\\sin x}x\\right|$",
+     "e": "1, x=0 ; |sin(x)/x|"
+    }
+   ],
+   "v": [
+    -6.6,
+    6.6,
+    -0.3,
+    1.3
+   ],
+   "pi": 1
+  },
+  "sol": [
+   [
+    "Critical points",
+    "Points where $f'(x)=0$ or $f'(x)$ does not exist."
+   ],
+   [
+    "Centre",
+    "Smooth peak at $x=0$: $1$ point."
+   ],
+   [
+    "Corners",
+    "$\\sin x=0$ at $x=\\pm\\pi$, and the modulus makes corners there: $2$ points."
+   ],
+   [
+    "Side humps",
+    "$\\tan x=x$ once in $(\\pi,2\\pi)$ and once in $(-2\\pi,-\\pi)$: $2$ points.",
+    "Total $=1+2+2=5$"
+   ]
+  ],
+  "o": [
+   "$1$",
+   "$3$",
+   "$5$",
+   "$7$"
+  ],
+  "c": 4,
+  "a": [
+   2
+  ]
+ },
+ {
+  "q": "Consider the following three statements for the function $f:(0,\\infty)\\to\\mathbb{R}$ defined by $f(x)=|\\log_ex|-|x-1|$:<br> (I) $f$ is differentiable at all $x>0$.<br> (II) $f$ is increasing in $(0,1)$.<br> (III) $f$ is decreasing in $(1,\\infty)$.<br> Then,",
+  "src": "JEE Main 2026 (24 Jan, Shift 2)",
+  "fig": 10,
+  "gr": {
+   "l": [
+    {
+     "h": "$|\\log_ex|$",
+     "e": "|ln x|",
+     "c": "#4CC9FF"
+    },
+    {
+     "h": "$|x-1|$",
+     "e": "|x-1|",
+     "c": "#FFE45C"
+    },
+    {
+     "h": "$f(x)=|\\log_ex|-|x-1|$",
+     "e": "|ln x|-|x-1|",
+     "c": "#FF8FA3"
+    }
+   ],
+   "v": [
+    -0.6,
+    5,
+    -2,
+    3
+   ]
+  },
+  "sol": [
+   [
+    "Draw both graphs",
+    "$f(x)$ = height of $|\\log_ex|$ minus height of $|x-1|$."
+   ],
+   [
+    "On (0, 1)",
+    "The gap shrinks from $\\infty$ to $0$, so $f$ decreases. (II) is **false**."
+   ],
+   [
+    "On (1, ∞)",
+    "The line $x-1$ stays above and moves away, so $f$ decreases. (III) is **true**."
+   ],
+   [
+    "At x = 1",
+    "LHD $=1-\\dfrac11=0$ and RHD $=\\dfrac11-1=0$. The corners cancel, so (I) is **true**."
+   ]
+  ],
+  "o": [
+   "All (I), (II) and (III) are TRUE.",
+   "Only (II) and (III) are TRUE.",
+   "Only (I) and (III) are TRUE.",
+   "Only (I) is TRUE."
+  ],
+  "c": 2,
+  "a": [
+   2
+  ]
+ },
+ {
+  "q": "The total number of local maxima and local minima of the function $f(x)=\\begin{cases}(2+x)^3,&-3<x\\le-1\\\\x^{2/3},&-1<x<2\\end{cases}$, is",
+  "src": "IIT-JEE 2008",
+  "fig": 11,
+  "gr": {
+   "l": [
+    {
+     "h": "$(2+x)^3$",
+     "e": "(2+x)^3, -3<x<=-1",
+     "c": "#FFE45C"
+    },
+    {
+     "h": "$x^{2/3}$",
+     "e": "x^(2/3), -1<x<2",
+     "c": "#4CC9FF"
+    },
+    {
+     "h": "Full graph",
+     "e": "(2+x)^3, -3<x<=-1 ; x^(2/3), -1<x<2"
+    }
+   ],
+   "v": [
+    -3.6,
+    2.8,
+    -1.5,
+    2.2
+   ]
+  },
+  "sol": [
+   [
+    "First piece",
+    "$(2+x)^3$ rises to $(-1,1)$. At $x=-2$ the tangent is horizontal, but the graph keeps rising."
+   ],
+   [
+    "Second piece",
+    "$x^{2/3}$ starts at the same height $1$, falls to a sharp point at the origin, then rises."
+   ],
+   [
+    "Count",
+    "Local maximum at $x=-1$, local minimum at $x=0$. Total $=2$."
+   ]
+  ],
+  "o": [
+   "$0$",
+   "$1$",
+   "$2$",
+   "$3$"
+  ],
+  "c": 4,
+  "a": [
+   2
+  ]
+ },
+ {
+  "q": "Let $f:R\\to R$ be defined as $f(x)=|x|+|x^2-1|$. The total number of points at which $f$ attains either a local maximum or a local minimum is ___.",
+  "src": "IIT-JEE 2012",
+  "fig": 12,
+  "gr": {
+   "l": [
+    {
+     "h": "$|x|+|x^2-1|$",
+     "e": "|x|+|x^2-1|"
+    }
+   ],
+   "v": [
+    -2.6,
+    2.6,
+    -0.6,
+    4
+   ]
+  },
+  "sol": [
+   [
+    "Use symmetry",
+    "$f$ is even, so draw $x\\ge0$ and reflect in the $y$-axis."
+   ],
+   [
+    "Pieces for x ≥ 0",
+    "$0\\le x\\le1$: $\\ f=1+x-x^2$, peak at $x=\\dfrac12$",
+    "$x\\ge1$: $\\ f=x^2+x-1$, rising"
+   ],
+   [
+    "Count",
+    "Maxima at $x=\\pm\\dfrac12$. Minima at $x=0,\\pm1$. Total $=5$."
+   ]
+  ],
+  "a": "5"
+ },
+ {
+  "q": "The function $f(x)=2|x|+|x+2|-||x+2|-2|x||$ has a local minimum or a local maximum at $x=$",
+  "src": "JEE Advanced 2013",
+  "fig": 13,
+  "gr": {
+   "l": [
+    {
+     "h": "$4|x|$",
+     "e": "4|x|",
+     "d": 1,
+     "c": "#FFE45C"
+    },
+    {
+     "h": "$2|x+2|$",
+     "e": "2|x+2|",
+     "d": 1,
+     "c": "#FF8FA3"
+    },
+    {
+     "h": "$f(x)$",
+     "e": "2|x|+|x+2|-||x+2|-2|x||"
+    }
+   ],
+   "v": [
+    -5.5,
+    4.5,
+    -1.5,
+    10
+   ]
+  },
+  "sol": [
+   [
+    "Identity",
+    "$a+b-|a-b|=2\\min(a,b)$",
+    "So $f(x)=2\\min\\{2|x|,\\ |x+2|\\}=\\min\\{4|x|,\\ 2|x+2|\\}$."
+   ],
+   [
+    "Draw both, keep the lower one",
+    "They cross where $2|x|=|x+2|$: $\\ x=-\\dfrac23$ and $x=2$."
+   ],
+   [
+    "Read the graph",
+    "Minima at $x=-2$ and $x=0$. Maximum at $x=-\\dfrac23$.",
+    "At $x=2$ the graph keeps rising, so there is no extremum. Correct: (a), (b)."
+   ]
+  ],
+  "o": [
+   "$-2$",
+   "$-2/3$",
+   "$2$",
+   "$2/3$"
+  ],
+  "c": 4,
+  "a": [
+   0,
+   1
+  ]
+ },
+ {
+  "q": "Let $a\\in R$ and let $f:R\\to R$ be given by $f(x)=x^5-5x+a$. Then",
+  "src": "JEE Advanced 2014",
+  "fig": 14,
+  "gr": {
+   "l": [
+    {
+     "h": "$x^5-5x$",
+     "e": "x^5-5x"
+    }
+   ],
+   "v": [
+    -2.2,
+    2.2,
+    -8,
+    8
+   ],
+   "k": 1.5
+  },
+  "sol": [
+   [
+    "Separate a",
+    "$x^5-5x=-a$: the fixed curve $y=x^5-5x$ cut by the line $y=-a$."
+   ],
+   [
+    "Turning points",
+    "$y'=5(x^4-1)$: local max $(-1,4)$, local min $(1,-4)$."
+   ],
+   [
+    "Move the line",
+    "$-4<a<4$: three cuts, so three real roots.",
+    "$a>4$ or $a<-4$: only one cut, so one real root. Correct: (b), (d)."
+   ]
+  ],
+  "o": [
+   "$f(x)$ has three real roots if $a>4$",
+   "$f(x)$ has only one real root if $a>4$",
+   "$f(x)$ has three real roots if $a<-4$",
+   "$f(x)$ has three real roots if $-4<a<4$"
+  ],
+  "c": 2,
+  "a": [
+   1,
+   3
+  ]
+ },
+ {
+  "q": "Let $f:R\\to R$ be given by $f(x)=(x-1)(x-2)(x-5)$. Define $F(x)=\\displaystyle\\int_0^xf(t)dt$, $x>0$. Then which of the following options is/are correct?",
+  "src": "JEE Advanced 2019",
+  "fig": 15,
+  "gr": {
+   "l": [
+    {
+     "h": "$f(x)=(x-1)(x-2)(x-5)$",
+     "e": "(x-1)(x-2)(x-5)",
+     "c": "#FFE45C"
+    },
+    {
+     "h": "$F(x)=\\int_0^xf(t)\\,dt$",
+     "e": "x^4/4-8x^3/3+17x^2/2-10x, x>0",
+     "c": "#4CC9FF"
+    }
+   ],
+   "v": [
+    -0.5,
+    7.5,
+    -18,
+    10
+   ]
+  },
+  "sol": [
+   [
+    "F′ = f, so read signs from the graph of f",
+    "Signs of $f$: $\\ -$ on $(0,1)$, $+$ on $(1,2)$, $-$ on $(2,5)$, $+$ after $5$."
+   ],
+   [
+    "Extrema of F",
+    "Minima at $x=1,\\,5$ and maximum at $x=2$. So (a), (b) are true and (c) is false."
+   ],
+   [
+    "Check (d)",
+    "$F(0)=0$ and $F$ first falls. Its highest value on $(0,5)$ is $F(2)=-\\dfrac{10}3<0$.",
+    "So $F(x)\\ne0$ on $(0,5)$: (d) is true."
+   ]
+  ],
+  "o": [
+   "$F$ has a local maximum at $x=2$.",
+   "$F$ has a local minimum at $x=1$.",
+   "$F$ has two local maxima and one local minimum in $(0,\\infty)$.",
+   "$F(x)\\ne0$, for all $x\\in(0,5)$."
+  ],
+  "c": 2,
+  "a": [
+   0,
+   1,
+   3
+  ]
+ }
+]

@@ -23,7 +23,7 @@ Ready-made boards show as tiles on the start page of the site. To add one:
 1. Put the board in `boards/<id>/index.html`, with a 640×360 `thumb.webp` beside it.
 2. Add `{ "id", "title", "note" }` at the top of `boards/boards.json`.
 
-No rebuild is needed. The source of these boards is in `tools/teaching-board/`.
+No rebuild is needed. The source of these boards is in `tools/teaching-board/` and, for boards with graph tools, `tools/graph-board/`.
 
 ## Change the code
 
